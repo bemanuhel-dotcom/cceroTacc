@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CeroTACC — Panadería & Rotisería Sin Gluten por Pedidos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rosebrand: {
+              50: '#FFF5F7',
+              100: '#FFE4EA',
+              200: '#FECDD8',
+              300: '#FDA4BA',
+              400: '#F87195',
+              500: '#E84A74',
+              600: '#D12E5B',
+              700: '#AF2048',
+            },
+            sagebrand: {
+              50: '#F3F8F5',
+              100: '#E1EFE7',
+              200: '#C4DFD0',
+              300: '#9AC6AF',
+              400: '#6BA789',
+              500: '#498A6B',
+              600: '#356E54',
+              700: '#2A5743',
+              800: '#214536',
+            },
+            cream: '#FFFDFB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 18px 40px -15px rgba(53, 110, 84, 0.14)',
+            rose: '0 14px 32px -10px rgba(232, 74, 116, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-reveal {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .pattern-dots {
+      background-image: radial-gradient(#F87195 0.75px, transparent 0.75px), radial-gradient(#6BA789 0.75px, #FFFDFB 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-sagebrand-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-sagebrand-800">
+
+  <!-- Barra superior de aviso por encargos -->
+  <div class="bg-gradient-to-r from-sagebrand-700 via-sagebrand-600 to-rosebrand-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide shadow-sm">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <span class="inline-block w-2 h-2 rounded-full bg-rosebrand-200 animate-ping"></span>
+      <span><strong>100% Sin Gluten · CeroTACC</strong> — Elaboración artesanal <strong>únicamente por pedidos</strong> (mín. 24 hs)</span>
+      <span class="hidden sm:inline opacity-70">|</span>
+      <span class="text-rosebrand-100 font-semibold">Taller: Dr. Florenza 315 · Concordia</span>
+    </span>
+  </div>
+
+  <!-- Navegación -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-cream/85 border-b border-rosebrand-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Marca + Logo Sin Gluten -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rosebrand-100 to-sagebrand-100 border border-rosebrand-300/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sello Sin Gluten">
+            <circle cx="32" cy="32" r="27" stroke="#356E54" stroke-width="3.5" fill="#FFF5F7" />
+            <path d="M32 48V17" stroke="#356E54" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M32 22C27 21 24 17 25 13C29 14 32 17 32 22Z" fill="#498A6B" />
+            <path d="M32 22C37 21 40 17 39 13C35 14 32 17 32 22Z" fill="#498A6B" />
+            <path d="M32 30C26 29 22 25 23 20C28 21 32 25 32 30Z" fill="#498A6B" />
+            <path d="M32 30C38 29 42 25 41 20C36 21 32 25 32 30Z" fill="#498A6B" />
+            <path d="M32 38C26 37 22 33 23 28C28 29 32 33 32 38Z" fill="#498A6B" />
+            <path d="M32 38C38 37 42 33 41 28C36 29 32 33 32 38Z" fill="#498A6B" />
+            <line x1="14" y1="50" x2="50" y2="14" stroke="#E84A74" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-sagebrand-800 block leading-none">
+            Cero<span class="text-rosebrand-500">TACC</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-widest text-sagebrand-500 font-semibold">
+            Dr. Florenza 315 · Sin TACC
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces y Botón Pedido -->
+      <div class="flex items-center gap-2 sm:gap-5">
+        <button onclick="revealMenuAndScroll('todos')" class="hidden md:inline-flex text-sm font-semibold text-sagebrand-700 hover:text-rosebrand-600 transition-colors">
+          Explorar Menú
+        </button>
+        <a href="#galeria" class="hidden md:inline-flex text-sm font-semibold text-sagebrand-700 hover:text-rosebrand-600 transition-colors">
+          Fotos Reales
+        </a>
+        <a href="#garantia" class="hidden lg:inline-flex text-sm font-semibold text-sagebrand-700 hover:text-rosebrand-600 transition-colors">
+          Taller &amp; Sin TACC
+        </a>
+        <a href="#preguntas" class="hidden lg:inline-flex text-sm font-semibold text-sagebrand-700 hover:text-rosebrand-600 transition-colors">
+          Cómo Pedir
+        </a>
+        <button id="openCartBtn" onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-rosebrand-500 hover:bg-rosebrand-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-rose transition-all active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Mi Pedido</span>
+          <span id="cartBadge" class="bg-white text-rosebrand-600 font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section id="inicio" class="relative overflow-hidden pattern-dots pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-rosebrand-200/60">
+    <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-rosebrand-200/45 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-sagebrand-200/50 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Columna izquierda -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-rosebrand-300 shadow-sm text-xs sm:text-sm font-semibold text-rosebrand-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-sagebrand-500"></span>
+            <span>Producción 100% por Encargo · Dr. Florenza 315</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sagebrand-800 leading-[1.1]">
+            Sabor casero, <span class="italic text-rosebrand-500">libre de gluten</span> y recién horneado para vos.
+          </h1>
+
+          <p class="text-base sm:text-lg text-sagebrand-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            En <strong>CeroTACC</strong> no trabajamos con stock de mostrador: cada pieza se prepara especialmente cuando hacés tu reserva en nuestro taller de <strong>Dr. Florenza 315</strong>. Elegí entre nuestro <strong>pan de molde</strong>, <strong>empanadas fritas u horneadas</strong> y <strong>chipá tradicional por ½ kg</strong>.
+          </p>
+
+          <!-- Botones de interacción para revelar el menú -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <button id="heroRevealBtn" onclick="revealMenuAndScroll('todos')" class="w-full sm:w-auto group inline-flex items-center justify-center gap-3 bg-sagebrand-600 hover:bg-sagebrand-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-soft transition-all duration-300 hover:-translate-y-0.5">
+              <span>Descubrir el Menú Interactivo</span>
+              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <a href="#galeria" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-rosebrand-50 text-rosebrand-700 border border-rosebrand-300 font-semibold px-6 py-4 rounded-2xl transition-colors">
+              <span>Ver fotos reales</span>
+            </a>
+          </div>
+
+          <!-- Tarjetas rápidas de modalidad por pedido -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+            <div class="bg-white/85 backdrop-blur-sm border border-rosebrand-200 rounded-2xl p-3 text-center">
+              <span class="block text-lg font-bold text-rosebrand-600">0%</span>
+              <span class="text-[11px] sm:text-xs font-medium text-sagebrand-700">Gluten / TACC</span>
+            </div>
+            <div class="bg-white/85 backdrop-blur-sm border border-sagebrand-200 rounded-2xl p-3 text-center">
+              <span class="block text-lg font-bold text-sagebrand-600">24–48 hs</span>
+              <span class="text-[11px] sm:text-xs font-medium text-sagebrand-700">Anticipación</span>
+            </div>
+            <div class="bg-white/85 backdrop-blur-sm border border-rosebrand-200 rounded-2xl p-3 text-center">
+              <span class="block text-lg font-bold text-rosebrand-600">Fresco</span>
+              <span class="text-[11px] sm:text-xs font-medium text-sagebrand-700">Hecho a pedido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Emblema Sin Gluten + Tarjeta de invitación interactiva -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md bg-white/90 backdrop-blur-md rounded-[2rem] p-7 sm:p-8 border-2 border-rosebrand-200 shadow-soft text-center">
+            <!-- Sello Sin Gluten grande -->
+            <div class="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-br from-rosebrand-50 via-white to-sagebrand-50 border-2 border-sagebrand-500 flex flex-col items-center justify-center shadow-md animate-float">
+              <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="28" stroke="#356E54" stroke-width="3" />
+                <path d="M32 49V16" stroke="#356E54" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M32 22C27 21 24 17 25 13C29 14 32 17 32 22Z" fill="#498A6B" />
+                <path d="M32 22C37 21 40 17 39 13C35 14 32 17 32 22Z" fill="#498A6B" />
+                <path d="M32 30C26 29 22 25 23 20C28 21 32 25 32 30Z" fill="#498A6B" />
+                <path d="M32 30C38 29 42 25 41 20C36 21 32 25 32 30Z" fill="#498A6B" />
+                <path d="M32 38C26 37 22 33 23 28C28 29 32 33 32 38Z" fill="#498A6B" />
+                <path d="M32 38C38 37 42 33 41 28C36 29 32 33 32 38Z" fill="#498A6B" />
+                <line x1="13" y1="51" x2="51" y2="13" stroke="#E84A74" stroke-width="4" stroke-linecap="round" />
+              </svg>
+              <span class="text-[9px] font-extrabold tracking-widest uppercase text-sagebrand-700 -mt-1">Sin T.A.C.C.</span>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-rosebrand-100 text-rosebrand-700 text-xs font-bold uppercase tracking-wider mb-2">
+              Carta Interactiva CeroTACC
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sagebrand-800 mb-2">
+              ¿Qué vas a encargar hoy?
+            </h2>
+            <p class="text-sm text-sagebrand-600 mb-5">
+              Tocá una especialidad para desplegar el menú y armar tu pedido:
+            </p>
+
+            <!-- Accesos directos interactivos -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <button onclick="revealMenuAndScroll('pan')" class="group p-3 rounded-2xl bg-rosebrand-50 hover:bg-rosebrand-500 border border-rosebrand-200 hover:border-rosebrand-500 transition-all text-center">
+                <span class="block text-2xl mb-1 group-hover:scale-110 transition-transform">🍞</span>
+                <span class="block text-xs font-bold text-sagebrand-800 group-hover:text-white">Pan Molde</span>
+                <span class="block text-[11px] font-semibold text-rosebrand-600 group-hover:text-rosebrand-100">$6.000</span>
+              </button>
+              <button onclick="revealMenuAndScroll('empanadas')" class="group p-3 rounded-2xl bg-sagebrand-50 hover:bg-sagebrand-600 border border-sagebrand-200 hover:border-sagebrand-600 transition-all text-center">
+                <span class="block text-2xl mb-1 group-hover:scale-110 transition-transform">🥟</span>
+                <span class="block text-xs font-bold text-sagebrand-800 group-hover:text-white">Empanadas</span>
+                <span class="block text-[11px] font-semibold text-sagebrand-600 group-hover:text-sagebrand-100">$5.000</span>
+              </button>
+              <button onclick="revealMenuAndScroll('chipa')" class="group p-3 rounded-2xl bg-rosebrand-50 hover:bg-rosebrand-500 border border-rosebrand-200 hover:border-rosebrand-500 transition-all text-center">
+                <span class="block text-2xl mb-1 group-hover:scale-110 transition-transform">🧀</span>
+                <span class="block text-xs font-bold text-sagebrand-800 group-hover:text-white">Chipá ½ kg</span>
+                <span class="block text-[11px] font-semibold text-rosebrand-600 group-hover:text-rosebrand-100">$7.000</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTERACTIVA DEL MENÚ (Se despliega al interactuar) -->
+  <section id="menu-section" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+
+    <!-- Estado inicial cerrado: invita al usuario a interactuar -->
+    <div id="menuGate" class="relative rounded-[2rem] bg-gradient-to-br from-rosebrand-100/80 via-white to-sagebrand-100/80 border-2 border-dashed border-rosebrand-300 p-8 sm:p-14 text-center shadow-soft">
+      <div class="max-w-xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-sagebrand-200 text-sagebrand-700 text-xs font-bold uppercase tracking-wider">
+          <span>✨ Carta Exclusiva Bajo Pedido</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sagebrand-800">
+          Tocá para descubrir nuestra carta Sin Gluten
+        </h2>
+        <p class="text-sm sm:text-base text-sagebrand-700">
+          Preparamos cada encargo fresco en <strong>Dr. Florenza 315</strong> (no tenemos venta al paso sin reserva). Abrí el menú para ver opciones, elegir gustos y calcular tu pedido.
+        </p>
+        <div class="pt-2">
+          <button onclick="revealMenuAndScroll('todos')" class="inline-flex items-center gap-3 bg-gradient-to-r from-rosebrand-500 to-rosebrand-600 hover:from-rosebrand-600 hover:to-rosebrand-700 text-white font-bold px-8 py-4 rounded-full shadow-rose transition-all transform hover:scale-105 active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Abrir Menú Completo y Precios</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido del menú revelado -->
+    <div id="menuContent" class="hidden space-y-8">
+      <!-- Encabezado y aviso -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rosebrand-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-rosebrand-600 block mb-1">
+            CeroTACC · 100% Libre de Gluten
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sagebrand-800">
+            Menú Artesanal por Encargo
+          </h2>
+          <p class="text-sm text-sagebrand-600 mt-1">
+            Seleccioná las especialidades que quieras encargar. Recordá reservar con <strong>24 a 48 hs de anticipación</strong>.
+          </p>
+        </div>
+
+        <button onclick="collapseMenu()" class="self-start md:self-auto text-xs font-semibold text-sagebrand-600 hover:text-rosebrand-600 underline underline-offset-4">
+          Ocultar menú
+        </button>
+      </div>
+
+      <!-- Pestañas de filtro interactivo -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar categorías del menú">
+          <button onclick="filterCategory('todos')" data-cat="todos" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sagebrand-600 text-white shadow-sm">
+            Todo el Menú (4)
+          </button>
+          <button onclick="filterCategory('pan')" data-cat="pan" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-sagebrand-700 border border-sagebrand-200 hover:border-rosebrand-300">
+            🍞 Pan de Molde
+          </button>
+          <button onclick="filterCategory('empanadas')" data-cat="empanadas" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-sagebrand-700 border border-sagebrand-200 hover:border-rosebrand-300">
+            🥟 Empanadas
+          </button>
+          <button onclick="filterCategory('chipa')" data-cat="chipa" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-sagebrand-700 border border-sagebrand-200 hover:border-rosebrand-300">
+            🧀 Chipá Tradicional
+          </button>
+        </div>
+
+        <div class="text-xs font-medium bg-rosebrand-100 text-rosebrand-700 px-3.5 py-1.5 rounded-full border border-rosebrand-200">
+          ⏳ Elaboración fresca · Retiro en Dr. Florenza 315
+        </div>
+      </div>
+
+      <!-- Grilla de productos -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado por JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN GALERÍA DE FOTOS REALES DEL TALLER -->
+  <section id="galeria" class="py-14 sm:py-18 px-4 sm:px-6 max-w-6xl mx-auto border-t border-rosebrand-200/60">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-rosebrand-100 text-rosebrand-700 text-xs font-bold uppercase tracking-wider mb-2">
+        Producción Real CeroTACC
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sagebrand-800">
+        Nuestras Elaboraciones Recién Hechas
+      </h2>
+      <p class="text-sm sm:text-base text-sagebrand-600 mt-2">
+        Fotos reales de las tandas que preparamos a pedido en nuestro taller de <strong>Dr. Florenza 315</strong>.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 1. Pan de Molde -->
+      <figure class="group rounded-3xl bg-white border border-rosebrand-200/80 overflow-hidden shadow-sm hover:shadow-soft transition-all flex flex-col">
+        <div class="relative aspect-[4/5] bg-rosebrand-50 overflow-hidden">
+          <img
+            src="pan.jpg"
+            alt="Pan de Molde Artesanal Sin TACC"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-rosebrand-500 text-white text-[11px] font-bold shadow-sm">
+            1 · Pan de Molde
+          </span>
+          <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-sagebrand-800 text-xs font-extrabold shadow-sm">
+            $6.000
+          </span>
+        </div>
+        <figcaption class="p-4 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-sagebrand-800">Pan de Molde Sin TACC</h3>
+            <p class="text-xs text-sagebrand-600 mt-1">Miga aireada y esponjosa recién salida del horno (~700 g).</p>
+          </div>
+          <button onclick="revealMenuAndScroll('pan')" class="mt-3 text-xs font-bold text-rosebrand-600 hover:text-rosebrand-700 text-left">
+            Encargar pan →
+          </button>
+        </figcaption>
+      </figure>
+
+      <!-- 2. Empanadas al Horno -->
+      <figure class="group rounded-3xl bg-white border border-sagebrand-200 overflow-hidden shadow-sm hover:shadow-soft transition-all flex flex-col">
+        <div class="relative aspect-[4/5] bg-sagebrand-50 overflow-hidden">
+          <img
+            src="empanada al horno.jpg"
+            alt="Empanadas al Horno Sin TACC"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sagebrand-600 text-white text-[11px] font-bold shadow-sm">
+            2 · Empanadas al Horno
+          </span>
+          <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-sagebrand-800 text-xs font-extrabold shadow-sm">
+            $5.000 · ½ doc
+          </span>
+        </div>
+        <figcaption class="p-4 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-sagebrand-800">Empanadas Horneadas</h3>
+            <p class="text-xs text-sagebrand-600 mt-1">Doradas al horno, rellenas de Carne o Jamón y Queso.</p>
+          </div>
+          <button onclick="revealMenuAndScroll('empanadas')" class="mt-3 text-xs font-bold text-sagebrand-600 hover:text-sagebrand-700 text-left">
+            Encargar horneadas →
+          </button>
+        </figcaption>
+      </figure>
+
+      <!-- 3. Empanadas Fritas -->
+      <figure class="group rounded-3xl bg-white border border-rosebrand-200/80 overflow-hidden shadow-sm hover:shadow-soft transition-all flex flex-col">
+        <div class="relative aspect-[4/5] bg-rosebrand-50 overflow-hidden">
+          <img
+            src="empanadas fritas.jpg"
+            alt="Empanadas Fritas Sin TACC"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-rosebrand-500 text-white text-[11px] font-bold shadow-sm">
+            3 · Empanadas Fritas
+          </span>
+          <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-sagebrand-800 text-xs font-extrabold shadow-sm">
+            $5.000 · ½ doc
+          </span>
+        </div>
+        <figcaption class="p-4 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-sagebrand-800">Empanadas Fritas</h3>
+            <p class="text-xs text-sagebrand-600 mt-1">Súper crocantes y sequitas, de Carne o Jamón y Queso.</p>
+          </div>
+          <button onclick="revealMenuAndScroll('empanadas')" class="mt-3 text-xs font-bold text-rosebrand-600 hover:text-rosebrand-700 text-left">
+            Encargar fritas →
+          </button>
+        </figcaption>
+      </figure>
+
+      <!-- 4. Chipá Tradicional (listo para cuando agregues chipa.jpg) -->
+      <figure class="group rounded-3xl bg-white border border-sagebrand-200 overflow-hidden shadow-sm hover:shadow-soft transition-all flex flex-col">
+        <div class="relative aspect-[4/5] bg-gradient-to-br from-sagebrand-50 via-cream to-rosebrand-50 overflow-hidden flex items-center justify-center">
+          <img
+            src="chipa.jpg"
+            alt="Chipá Tradicional Sin TACC por ½ kg"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="hidden p-6 text-center flex flex-col items-center justify-center">
+            <span class="text-5xl mb-3">🧀</span>
+            <span class="px-3 py-1 rounded-full bg-sagebrand-100 text-sagebrand-700 text-[11px] font-bold uppercase tracking-wider">
+              Próximamente foto
+            </span>
+            <p class="text-xs text-sagebrand-600 mt-2">
+              Chipá Tradicional Sin TACC horneado a pedido por ½ kg.
+            </p>
+          </div>
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sagebrand-600 text-white text-[11px] font-bold shadow-sm">
+            4 · Chipá Tradicional
+          </span>
+          <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-sagebrand-800 text-xs font-extrabold shadow-sm">
+            $7.000 · ½ kg
+          </span>
+        </div>
+        <figcaption class="p-4 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-sagebrand-800">Chipá por ½ Kilo</h3>
+            <p class="text-xs text-sagebrand-600 mt-1">Bandeja de 500 g con fécula de mandioca y doble queso.</p>
+          </div>
+          <button onclick="revealMenuAndScroll('chipa')" class="mt-3 text-xs font-bold text-sagebrand-600 hover:text-sagebrand-700 text-left">
+            Encargar chipá →
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Sección Compromiso Sin Gluten & Taller -->
+  <section id="garantia" class="py-14 bg-gradient-to-b from-sagebrand-50/80 to-rosebrand-50/60 border-y border-rosebrand-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-4 flex justify-center">
+        <div class="w-44 h-44 rounded-3xl bg-white border-2 border-sagebrand-400 shadow-soft flex flex-col items-center justify-center p-4 text-center">
+          <svg class="w-24 h-24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="#356E54" stroke-width="3" />
+            <path d="M32 49V16" stroke="#356E54" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M32 22C27 21 24 17 25 13C29 14 32 17 32 22Z" fill="#498A6B" />
+            <path d="M32 22C37 21 40 17 39 13C35 14 32 17 32 22Z" fill="#498A6B" />
+            <path d="M32 30C26 29 22 25 23 20C28 21 32 25 32 30Z" fill="#498A6B" />
+            <path d="M32 30C38 29 42 25 41 20C36 21 32 25 32 30Z" fill="#498A6B" />
+            <path d="M32 38C26 37 22 33 23 28C28 29 32 33 32 38Z" fill="#498A6B" />
+            <path d="M32 38C38 37 42 33 41 28C36 29 32 33 32 38Z" fill="#498A6B" />
+            <line x1="13" y1="51" x2="51" y2="13" stroke="#E84A74" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <span class="font-serif font-bold text-sagebrand-800 text-sm mt-1">Taller Sin TACC</span>
+          <span class="text-[11px] text-rosebrand-600 font-semibold">Dr. Florenza 315</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-8 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-rosebrand-600">Seguridad Alimentaria &amp; Frescura</span>
+        <h2 class="font-serif text-3xl font-bold text-sagebrand-800">
+          ¿Por qué trabajamos únicamente por pedidos en CeroTACC?
+        </h2>
+        <p class="text-sm sm:text-base text-sagebrand-700 leading-relaxed">
+          La panificación libre de gluten disfruta su mejor textura y aroma recién salida del horno. Al producir exclusivamente sobre reserva en nuestro taller de <strong>Dr. Florenza 315</strong>, evitamos sobrantes, usamos materias primas certificadas Sin TACC en envases cerrados y te entregamos cada pieza en su punto justo.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-2xl bg-white border border-sagebrand-200 flex items-start gap-3">
+            <span class="text-lg">🌿</span>
+            <div>
+              <h4 class="text-sm font-bold text-sagebrand-800">Utensilios y Horno Exclusivos</h4>
+              <p class="text-xs text-sagebrand-600">Sin contacto con harinas de trigo, avena, cebada ni centeno.</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-rosebrand-200 flex items-start gap-3">
+            <span class="text-lg">📍</span>
+            <div>
+              <h4 class="text-sm font-bold text-sagebrand-800">Taller en Dr. Florenza 315</h4>
+              <p class="text-xs text-sagebrand-600">Retiro coordinado por nuestro taller o envío a domicilio en Concordia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section id="preguntas" class="py-14 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-rosebrand-600">Información útil</span>
+      <h2 class="font-serif text-3xl font-bold text-sagebrand-800 mt-1">Preguntas sobre los Pedidos</h2>
+    </div>
+
+    <div class="space-y-3" id="faqList">
+      <div class="rounded-2xl bg-white border border-rosebrand-200 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-sagebrand-800">
+          <span>¿Con cuánta anticipación tengo que hacer mi pedido?</span>
+          <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
+          Tomamos pedidos con un mínimo de <strong>24 a 48 horas de anticipación</strong> para organizar la molienda, el leudado y el horneado fresco de tu tanda.
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-rosebrand-200 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-sagebrand-800">
+          <span>¿Cómo se venden el pan, las empanadas y el chipá?</span>
+          <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
+          El <strong>Pan de Molde</strong> se vende por pieza entera (~700 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> (de Carne o Jamón y Queso) se venden por media docena a <strong>$5.000</strong>. El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-rosebrand-200 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-sagebrand-800">
+          <span>¿Dónde retiro mi pedido o hacen envíos?</span>
+          <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
+          Podés retirar tu encargo directamente por nuestro taller en <strong>Dr. Florenza 315</strong> (Concordia) en la franja horaria acordada, o solicitar envío a domicilio al confirmar por WhatsApp.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-sagebrand-800 text-sagebrand-100 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rosebrand-500/20 border border-rosebrand-400/40 flex items-center justify-center text-rosebrand-200 font-serif font-bold">
+          C
+        </div>
+        <div>
+          <p class="font-serif text-lg font-bold text-white">Cero<span class="text-rosebrand-300">TACC</span></p>
+          <p class="text-xs text-sagebrand-200">Taller: Dr. Florenza 315 · 100% Libre de Gluten · Solo por pedidos</p>
+        </div>
+      </div>
+      <p class="text-xs text-sagebrand-300">
+        Pedidos por WhatsApp: <strong>+54 9 3454 01-0336</strong> · Pan de Molde, Empanadas y Chipá artesanal Sin TACC.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Barra flotante inferior cuando hay productos en el pedido -->
+  <div id="floatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-lg">
+    <button onclick="toggleCart(true)" class="w-full bg-sagebrand-700 hover:bg-sagebrand-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-sagebrand-500 flex items-center justify-between transition-all">
+      <div class="flex items-center gap-2.5">
+        <span id="floatingCount" class="bg-rosebrand-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0 ítems</span>
+        <span class="text-sm font-semibold">Revisar y enviar mi pedido</span>
+      </div>
+      <span id="floatingTotal" class="font-bold text-rosebrand-200 text-base">$0</span>
+    </button>
+  </div>
+
+  <!-- Modal de Detalles del Producto -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sagebrand-800/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border-2 border-rosebrand-200 shadow-2xl relative animate-reveal">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rosebrand-100 hover:bg-rosebrand-200 text-rosebrand-700 font-bold flex items-center justify-center">
+        ✕
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Panel lateral del Pedido (Carrito) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-sagebrand-800/45 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cream border-l border-rosebrand-200 shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between border-b border-rosebrand-200 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rosebrand-600">Encargo CeroTACC</span>
+            <h3 class="font-serif text-2xl font-bold text-sagebrand-800">Tu Pedido Sin Gluten</h3>
+          </div>
+          <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-sagebrand-100 hover:bg-sagebrand-200 text-sagebrand-800 flex items-center justify-center font-bold">✕</button>
+        </div>
+
+        <!-- Aviso recordatorio -->
+        <div class="mt-4 p-3 rounded-xl bg-rosebrand-50 border border-rosebrand-200 text-xs text-rosebrand-700 flex items-start gap-2">
+          <span class="text-base leading-none">📌</span>
+          <span>Recordá que trabajamos <strong>únicamente por pedidos</strong> con 24 a 48 hs de anticipación. Retiro en <strong>Dr. Florenza 315</strong> o envío.</span>
+        </div>
+
+        <!-- Lista de items -->
+        <div id="cartItemsContainer" class="mt-5 space-y-3">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- Formulario breve de reserva -->
+      <div class="mt-6 pt-4 border-t border-rosebrand-200 space-y-3">
+        <div class="flex items-center justify-between text-base font-bold text-sagebrand-800">
+          <span>Total estimado:</span>
+          <span id="cartTotal" class="text-xl text-rosebrand-600">$0</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div>
+            <label class="block text-[11px] font-semibold text-sagebrand-700 mb-1">Tu Nombre</label>
+            <input id="customerName" type="text" placeholder="Ej: Emi" class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-sagebrand-200 focus:outline-none focus:border-rosebrand-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-sagebrand-700 mb-1">Fecha de entrega</label>
+            <input id="deliveryDate" type="date" class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-sagebrand-200 focus:outline-none focus:border-rosebrand-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-sagebrand-700 mb-1">Modalidad</label>
+          <select id="deliveryMode" class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-sagebrand-200 focus:outline-none focus:border-rosebrand-400">
+            <option value="Retiro en taller (Dr. Florenza 315)">Retiro por taller (Dr. Florenza 315)</option>
+            <option value="Envío a domicilio">Envío a domicilio</option>
+          </select>
+        </div>
+
+        <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-5 rounded-2xl bg-sagebrand-600 hover:bg-sagebrand-700 text-white font-bold text-sm shadow-soft transition-all flex items-center justify-center gap-2">
+          <span>Enviar Pedido por WhatsApp (+54 9 3454 01-0336)</span>
+        </button>
+
+        <button onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-rosebrand-100 hover:bg-rosebrand-200 text-rosebrand-700 font-semibold text-xs transition-colors">
+          Copiar resumen del pedido
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-sagebrand-800 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-sagebrand-600">
+    Producto agregado a tu pedido
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '5493454010336';
+
+    const menuItems = [
+      {
+        id: 'pan-molde',
+        category: 'pan',
+        emoji: '🍞',
+        name: 'Pan de Molde Artesanal Sin TACC',
+        unit: 'Pieza entera (~700 g)',
+        price: 6000,
+        badge: 'Clásico del Taller',
+        accent: 'rose',
+        shortDesc: 'Miga súper esponjosa, húmeda y tierna. Ideal para tostadas o sándwiches sin que se desarme.',
+        ingredients: 'Premezcla certificada Sin TACC, fécula de mandioca, harina de arroz, levadura, aceite de girasol, huevo, pizca de sal y azúcar mascabo.',
+        tip: 'Se entrega entero o rebanado a pedido. Apto para freezar separado con separadores hasta 2 meses.'
+      },
+      {
+        id: 'emp-fritas',
+        category: 'empanadas',
+        emoji: '🥟',
+        name: 'Empanadas Fritas Sin TACC',
+        unit: 'Media docena (6 unidades)',
+        price: 5000,
+        badge: 'Crocantes y Doradas',
+        accent: 'sage',
+        flavors: ['Carne', 'Jamón y Queso'],
+        shortDesc: 'Masa casera libre de gluten bien crocante por fuera y jugosa por dentro. Elegí relleno de Carne o Jamón y Queso.',
+        ingredients: 'Masa artesanal Sin TACC (harina de arroz, almidón de maíz, fécula de mandioca, goma xántica, huevo y grasa/aceite), fritas en aceite limpio exclusivo Sin TACC.',
+        tip: 'Podés pedir media docena de Carne, de Jamón y Queso, o surtidas (3 y 3).'
+      },
+      {
+        id: 'emp-horneadas',
+        category: 'empanadas',
+        emoji: '🥟',
+        name: 'Empanadas Horneadas Sin TACC',
+        unit: 'Media docena (6 unidades)',
+        price: 5000,
+        badge: 'Al Horno Dorado',
+        accent: 'rose',
+        flavors: ['Carne', 'Jamón y Queso'],
+        shortDesc: 'Masa tierna y dorada al horno, libre de gluten. Disponibles con relleno de Carne o Jamón y Queso.',
+        ingredients: 'Masa casera Sin TACC pincelada con doradura, rellena con carne suave condimentada o abundante jamón cocido y muzzarella certificada.',
+        tip: 'Ideales para calentar 6 minutos en horno medio y disfrutar recién salidas.'
+      },
+      {
+        id: 'chipa-tradicional',
+        category: 'chipa',
+        emoji: '🧀',
+        name: 'Chipá Tradicional Sin TACC',
+        unit: 'Bandeja por ½ kg (500 g)',
+        price: 7000,
+        badge: 'Por ½ Kilo',
+        accent: 'sage',
+        shortDesc: 'Receta tradicional con fécula de mandioca seleccionada y abundante queso estacionado. Se vende por ½ kg.',
+        ingredients: 'Fécula de mandioca certificada Sin TACC, queso semiduro estacionado, queso cremoso, manteca, huevos frescos y leche.',
+        tip: 'Horneados frescos en el día o listos para darles un golpe de horno de 5 minutos antes de servir.'
+      }
+    ];
+
+    let isMenuRevealed = false;
+    let currentCategory = 'todos';
+    let cart = [];
+    const selectedFlavors = {
+      'emp-fritas': 'Carne',
+      'emp-horneadas': 'Carne'
+    };
+
+    function formatPrice(value) {
+      return '$' + value.toLocaleString('es-AR');
+    }
+
+    function revealMenuAndScroll(category = 'todos') {
+      const gate = document.getElementById('menuGate');
+      const content = document.getElementById('menuContent');
+
+      if (!isMenuRevealed) {
+        gate.classList.add('hidden');
+        content.classList.remove('hidden');
+        content.classList.add('animate-reveal');
+        isMenuRevealed = true;
+      }
+
+      filterCategory(category);
+
+      const section = document.getElementById('menu-section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function collapseMenu() {
+      const gate = document.getElementById('menuGate');
+      const content = document.getElementById('menuContent');
+      content.classList.add('hidden');
+      gate.classList.remove('hidden');
+      isMenuRevealed = false;
+    }
+
+    function selectFlavor(itemId, flavor) {
+      selectedFlavors[itemId] = flavor;
+      renderMenu();
+    }
+
+    function filterCategory(category) {
+      currentCategory = category;
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === category;
+        if (isActive) {
+          btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sagebrand-600 text-white shadow-sm';
+        } else {
+          btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-sagebrand-700 border border-sagebrand-200 hover:border-rosebrand-300';
+        }
+      });
+
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = currentCategory === 'todos'
+        ? menuItems
+        : menuItems.filter(item => item.category === currentCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const isRose = item.accent === 'rose';
+        const badgeClass = isRose
+          ? 'bg-rosebrand-100 text-rosebrand-700 border-rosebrand-200'
+          : 'bg-sagebrand-100 text-sagebrand-700 border-sagebrand-200';
+        const btnClass = isRose
+          ? 'bg-rosebrand-500 hover:bg-rosebrand-600 text-white'
+          : 'bg-sagebrand-600 hover:bg-sagebrand-700 text-white';
+
+        const activeFlavor = selectedFlavors[item.id] || '';
+        const flavorSelectorHTML = item.flavors ? `
+          <div class="mb-4">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">Elegí el relleno:</span>
+            <div class="flex gap-2">
+              ${item.flavors.map(fl => {
+                const selected = activeFlavor === fl;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectFlavor('${item.id}', '${fl}')"
+                    class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                      selected
+                        ? 'bg-sagebrand-600 text-white border-sagebrand-600 shadow-xs'
+                        : 'bg-cream text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
+                    }">
+                    ${selected ? '✓ ' : ''}${fl}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article class="animate-reveal group rounded-3xl bg-white border border-rosebrand-200/80 hover:border-sagebrand-400 p-6 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-14 h-14 rounded-2xl ${isRose ? 'bg-rosebrand-50 border-rosebrand-200' : 'bg-sagebrand-50 border-sagebrand-200'} border flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+                  ${item.emoji}
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                    ${item.badge}
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-sagebrand-600">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sagebrand-500"></span>
+                    Sin TACC
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-xl font-bold text-sagebrand-800 leading-snug mb-1">
+                ${item.name}
+              </h3>
+              <p class="text-xs font-semibold text-rosebrand-600 mb-3">${item.unit}</p>
+              <p class="text-sm text-sagebrand-700/90 leading-relaxed mb-4">
+                ${item.shortDesc}
+              </p>
+
+              ${flavorSelectorHTML}
+            </div>
+
+            <div class="pt-4 border-t border-rosebrand-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-sagebrand-500 font-semibold">Precio por pedido</span>
+                  <span class="text-xl font-extrabold text-sagebrand-800">${formatPrice(item.price)}</span>
+                </div>
+                <button onclick="openModal('${item.id}')" class="text-xs font-semibold text-sagebrand-600 hover:text-rosebrand-600 underline underline-offset-4">
+                  Ingredientes
+                </button>
+              </div>
+
+              <button onclick="addToCart('${item.id}')" class="w-full py-3 px-4 rounded-2xl ${btnClass} font-semibold text-sm transition-all active:scale-95 flex items-center justify-center gap-2 shadow-xs">
+                <span>+ Sumar al Pedido${activeFlavor ? ' (' + activeFlavor + ')' : ''}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) {
+      const item = menuItems.find(p => p.id === id);
+      if (!item) return;
+
+      const activeFlavor = selectedFlavors[item.id] || '';
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('modalContent');
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-4xl">${item.emoji}</span>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-600">100% Sin TACC · Elaboración por Pedido</span>
+              <h3 class="font-serif text-2xl font-bold text-sagebrand-800">${item.name}</h3>
+            </div>
+          </div>
+          <p class="text-sm text-sagebrand-700 leading-relaxed">${item.shortDesc}</p>
+          <div class="p-4 rounded-2xl bg-sagebrand-50 border border-sagebrand-200 space-y-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sagebrand-700">Ingredientes certificados</h4>
+            <p class="text-xs sm:text-sm text-sagebrand-700">${item.ingredients}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rosebrand-50 border border-rosebrand-200 space-y-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rosebrand-700">Conservación y tip de consumo</h4>
+            <p class="text-xs sm:text-sm text-rosebrand-800">${item.tip}</p>
+          </div>
+          <div class="pt-2 flex items-center justify-between gap-4">
+            <div>
+              <span class="block text-xs text-sagebrand-600">${item.unit}</span>
+              <span class="text-2xl font-extrabold text-sagebrand-800">${formatPrice(item.price)}</span>
+            </div>
+            <button onclick="addToCart('${item.id}'); closeModal();" class="px-6 py-3 rounded-2xl bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-bold text-sm shadow-rose">
+              Agregar${activeFlavor ? ' (' + activeFlavor + ')' : ''}
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(p => p.id === id);
+      if (!item) return;
+
+      const flavor = item.flavors ? (selectedFlavors[id] || item.flavors[0]) : null;
+      const cartKey = flavor ? `${id}__${flavor}` : id;
+      const displayName = flavor ? `${item.name} · ${flavor}` : item.name;
+
+      const existing = cart.find(c => c.cartKey === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartKey,
+          id: item.id,
+          name: displayName,
+          unit: item.unit,
+          price: item.price,
+          emoji: item.emoji,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Agregado: ${displayName}`);
+    }
+
+    function changeQty(cartKey, delta) {
+      const idx = cart.findIndex(c => c.cartKey === cartKey);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotal');
+      const floatingBar = document.getElementById('floatingBar');
+      const floatingCount = document.getElementById('floatingCount');
+      const floatingTotal = document.getElementById('floatingTotal');
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatPrice(totalAmount);
+
+      if (totalQty > 0) {
+        floatingBar.classList.remove('hidden');
+        floatingCount.textContent = `${totalQty} ${totalQty === 1 ? 'ítem' : 'ítems'}`;
+        floatingTotal.textContent = formatPrice(totalAmount);
+      } else {
+        floatingBar.classList.add('hidden');
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl bg-white border border-dashed border-sagebrand-200">
+            <p class="text-3xl mb-2">🧺</p>
+            <p class="text-sm font-semibold text-sagebrand-700">Todavía no agregaste productos</p>
+            <p class="text-xs text-sagebrand-500 mt-1">Explorá el menú Sin TACC y sumá tus favoritos para reservar tu pedido.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white border border-rosebrand-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${item.emoji}</span>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-sagebrand-800 leading-tight">${item.name}</h4>
+              <span class="text-[11px] text-sagebrand-600">${item.unit} · ${formatPrice(item.price)} c/u</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty('${item.cartKey}', -1)" class="w-7 h-7 rounded-full bg-rosebrand-100 hover:bg-rosebrand-200 text-rosebrand-700 font-bold text-sm">−</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.cartKey}', 1)" class="w-7 h-7 rounded-full bg-sagebrand-100 hover:bg-sagebrand-200 text-sagebrand-700 font-bold text-sm">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function buildOrderText() {
+      const name = document.getElementById('customerName').value.trim() || 'Cliente';
+      const date = document.getElementById('deliveryDate').value || 'A coordinar';
+      const mode = document.getElementById('deliveryMode').value;
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      const lines = cart.map(item => `• ${item.qty}x ${item.name} (${item.unit}) — ${formatPrice(item.price * item.qty)}`);
+
+      return [
+        `Hola *CeroTACC*! Quiero hacer el siguiente pedido *100% Sin TACC*:`,
+        ``,
+        ...lines,
+        ``,
+        `*Total estimado:* ${formatPrice(total)}`,
+        `*Nombre:* ${name}`,
+        `*Fecha deseada:* ${date}`,
+        `*Modalidad:* ${mode}`,
+        `*Taller:* Dr. Florenza 315`
+      ].join('\n');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        showToast('Agregá al menos un producto antes de enviar el pedido');
+        return;
+      }
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Tu pedido está vacío');
+        return;
+      }
+      navigator.clipboard.writeText(buildOrderText()).then(() => {
+        showToast('Resumen copiado al portapapeles');
+      });
+    }
+
+    function toggleFaq(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('span:last-child');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Configurar fecha mínima de entrega a mañana (24 hs de anticipación)
+    (function initDate() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const iso = tomorrow.toISOString().split('T')[0];
+      const dateInput = document.getElementById('deliveryDate');
+      dateInput.min = iso;
+      dateInput.value = iso;
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>
